@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Robson Ribeiro | Arquiteto — escritório de arquitetura em Alphaville/Barueri. Casas que pertencem ao seu lugar." />
+  <title>Robson Ribeiro · Arquitetura — V2</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- SVG noise filter (textura grain) -->
+  <svg class="grain-svg" aria-hidden="true">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+
+  <!-- Page reveal overlay (entrada cinematográfica) -->
+  <div class="page-reveal" id="pageReveal">
+    <div class="page-reveal__panel"></div>
+    <div class="page-reveal__panel"></div>
+    <div class="page-reveal__panel"></div>
+    <div class="page-reveal__panel"></div>
+    <div class="page-reveal__brand">
+      <span class="page-reveal__monogram">R<span>·</span>R</span>
+      <span class="page-reveal__label" data-counter>00</span>
+    </div>
+  </div>
+
+  <!-- Cursor custom (dois layers) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__follower"></div>
+  </div>
+
+  <!-- Side rail / status -->
+  <aside class="rail" aria-hidden="true">
+    <div class="rail__top">
+      <span class="rail__dot"></span>
+      <span>EM CURSO · 2026</span>
+    </div>
+    <div class="rail__bottom">
+      <span id="localTime">São Paulo · 00:00:00</span>
+    </div>
+  </aside>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-magnetic>
+      <span class="nav__monogram">R<i>·</i>R</span>
+      <span class="nav__name">Robson Ribeiro<small>Arquitetura</small></span>
+    </a>
+
+    <nav class="nav__menu" aria-label="Principal">
+      <a href="#estudio" class="nav__link"><span class="nav__index">01</span><span>Estúdio</span></a>
+      <a href="#trabalho" class="nav__link"><span class="nav__index">02</span><span>Trabalho</span></a>
+      <a href="#processo" class="nav__link"><span class="nav__index">03</span><span>Processo</span></a>
+      <a href="#colecao" class="nav__link"><span class="nav__index">04</span><span>Coleção</span></a>
+      <a href="#contato" class="nav__link"><span class="nav__index">05</span><span>Contato</span></a>
+    </nav>
+
+    <a href="#contato" class="nav__cta" data-magnetic>
+      <span class="nav__cta-bg"></span>
+      <span class="nav__cta-text">
+        <span>Iniciar projeto</span>
+        <span>Iniciar projeto</span>
+      </span>
+    </a>
+
+    <button class="nav__burger" id="navBurger" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__slides" id="heroSlides">
+          <div class="hero__slide is-active" style="background-image: url('assets/img/casa-1.jpg');"></div>
+          <div class="hero__slide" style="background-image: url('assets/img/casa-2-2.jpg');"></div>
+          <div class="hero__slide" style="background-image: url('assets/img/casa-2-3.jpg');"></div>
+          <div class="hero__slide" style="background-image: url('assets/img/casa-2-4.jpg');"></div>
+          <div class="hero__slide" style="background-image: url('assets/img/casa-2-5.jpg');"></div>
+        </div>
+        <div class="hero__vignette"></div>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <div class="hero__topline">
+        <span class="micro">[ A·001 ]</span>
+        <span class="micro micro--blink">● Disponível para 2026</span>
+      </div>
+
+      <div class="hero__inner">
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__line"><span data-split>Onde</span> <span data-split><em>visão</em></span></span>
+          <span class="hero__line"><span data-split>encontra</span> <span data-split>matéria.</span></span>
+        </h1>
+
+        <div class="hero__sub">
+          <p>
+            <span class="hero__sub-num">01</span>
+            Robson Ribeiro · Arquitetura.<br>
+            Casas residenciais autorais, desenhadas em Alphaville e implantadas Brasil afora.
+          </p>
+          <p>
+            <span class="hero__sub-num">02</span>
+            Materialidade honesta, luz como matéria-prima, detalhe como linguagem.<br>
+            Cada projeto é uma resposta única ao seu lugar.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="hero__actions">
+          <a href="#trabalho" class="btn btn--solid" data-magnetic>
+            <span class="btn__bg"></span>
+            <span class="btn__text">
+              <span>Ver trabalho</span>
+              <span>Ver trabalho</span>
+            </span>
+            <span class="btn__icon">↘</span>
+          </a>
+          <a href="#contato" class="btn btn--ghost" data-magnetic>
+            <span class="btn__text">
+              <span>Conversar</span>
+              <span>Conversar</span>
+            </span>
+            <span class="btn__icon">→</span>
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat" data-reveal>
+            <span class="stat__num" data-counter-to="14">00</span>
+            <span class="stat__lbl">Anos<br>de prática</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat__num" data-counter-to="60" data-suffix="+">00</span>
+            <span class="stat__lbl">Projetos<br>entregues</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat__num" data-counter-to="9">00</span>
+            <span class="stat__lbl">Estados<br>atendidos</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat__num">∞</span>
+            <span class="stat__lbl">Detalhe<br>e cuidado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__indicators" aria-hidden="true">
+        <button class="hero__dot is-active" data-slide="0"><span></span></button>
+        <button class="hero__dot" data-slide="1"><span></span></button>
+        <button class="hero__dot" data-slide="2"><span></span></button>
+        <button class="hero__dot" data-slide="3"><span></span></button>
+        <button class="hero__dot" data-slide="4"><span></span></button>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">role para baixo</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Residencial</span><span class="marquee__sep">◆</span>
+        <span><em>Interiores</em></span><span class="marquee__sep">◆</span>
+        <span>Alto Padrão</span><span class="marquee__sep">◆</span>
+        <span><em>Sustentabilidade</em></span><span class="marquee__sep">◆</span>
+        <span>Autoral</span><span class="marquee__sep">◆</span>
+        <span><em>Detalhamento</em></span><span class="marquee__sep">◆</span>
+        <span>Residencial</span><span class="marquee__sep">◆</span>
+        <span><em>Interiores</em></span><span class="marquee__sep">◆</span>
+        <span>Alto Padrão</span><span class="marquee__sep">◆</span>
+        <span><em>Sustentabilidade</em></span><span class="marquee__sep">◆</span>
+        <span>Autoral</span><span class="marquee__sep">◆</span>
+        <span><em>Detalhamento</em></span><span class="marquee__sep">◆</span>
+      </div>
+    </div>
+
+    <!-- ESTÚDIO -->
+    <section class="studio" id="estudio">
+      <div class="bg-num" aria-hidden="true">01</div>
+      <div class="container">
+        <header class="sec-head">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Estúdio · 01</span>
+          <h2 class="sec-title">
+            <span class="line"><span>Cada projeto</span></span>
+            <span class="line"><span>começa por <em>ouvir</em>.</span></span>
+          </h2>
+        </header>
+
+        <div class="studio__grid">
+          <figure class="studio__figure" data-reveal-img>
+            <div class="studio__figure-mask"></div>
+            <img src="assets/img/casa-2-5.jpg" alt="Estúdio Robson Ribeiro" loading="lazy" />
+            <figcaption><span>↳</span> Alphaville · Barueri/SP</figcaption>
+          </figure>
+
+          <div class="studio__copy">
+            <p data-reveal-text>
+              <strong>Robson Ribeiro Arquitetura</strong> é um escritório autoral com sede em Alphaville,
+              dedicado a residências de alto padrão, interiores e projetos comerciais.
+              Trabalhamos com tempo, atenção e poucos clientes por ano.
+            </p>
+            <p data-reveal-text>
+              Acreditamos que arquitetura é a arte de moldar o cotidiano — e que isso só
+              acontece quando o desenho nasce do diálogo entre cliente, contexto e
+              construção. Nada é decorativo: cada material, cada vão, cada detalhe responde
+              a algo.
+            </p>
+
+            <ul class="pillars">
+              <li data-reveal-row>
+                <span class="pillars__num">/01</span>
+                <span class="pillars__name">Materialidade autêntica</span>
+                <span class="pillars__plus">＋</span>
+              </li>
+              <li data-reveal-row>
+                <span class="pillars__num">/02</span>
+                <span class="pillars__name">Luz natural como matéria</span>
+                <span class="pillars__plus">＋</span>
+              </li>
+              <li data-reveal-row>
+                <span class="pillars__num">/03</span>
+                <span class="pillars__name">Sustentabilidade aplicada</span>
+                <span class="pillars__plus">＋</span>
+              </li>
+              <li data-reveal-row>
+                <span class="pillars__num">/04</span>
+                <span class="pillars__name">Detalhe como linguagem</span>
+                <span class="pillars__plus">＋</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRABALHO (projetos com sticky rail) -->
+    <section class="work" id="trabalho">
+      <div class="bg-num" aria-hidden="true">02</div>
+      <div class="container">
+        <header class="sec-head sec-head--split">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot"></span>Trabalho · 02</span>
+            <h2 class="sec-title">
+              <span class="line"><span>Casas que <em>pertencem</em></span></span>
+              <span class="line"><span>ao seu lugar.</span></span>
+            </h2>
+          </div>
+          <p class="sec-head__desc" data-reveal-text>
+            Quatro projetos selecionados — cada um com seu próprio terreno, programa e
+            ritmo. Diferentes em escala, irmãos em método.
+          </p>
+        </header>
+
+        <div class="work__layout">
+          <div class="work__rail" id="workRail" aria-hidden="true">
+            <span class="work__rail-step is-active" data-step="0">01</span>
+            <span class="work__rail-step" data-step="1">02</span>
+            <span class="work__rail-step" data-step="2">03</span>
+            <span class="work__rail-step" data-step="3">04</span>
+            <span class="work__rail-line"><span class="work__rail-fill" id="workRailFill"></span></span>
+          </div>
+
+          <div class="work__list">
+            <article class="work-item" data-step="0">
+              <a href="#" class="work-item__media" data-tilt>
+                <div class="work-item__mask"></div>
+                <img src="assets/img/casa-1.jpg" alt="Casa Andrômeda" loading="lazy" />
+                <span class="work-item__badge">↗ Ver projeto</span>
+              </a>
+              <div class="work-item__meta">
+                <h3 class="work-item__title">Casa Andrômeda</h3>
+                <dl class="work-item__data">
+                  <div><dt>Localização</dt><dd>Alphaville · Barueri/SP</dd></div>
+                  <div><dt>Programa</dt><dd>Residencial · 4 suítes</dd></div>
+                  <div><dt>Área</dt><dd>720 m²</dd></div>
+                  <div><dt>Conclusão</dt><dd>2025</dd></div>
+                </dl>
+                <p class="work-item__desc">
+                  Casa de três pavimentos articulada por um terreno em declive. Volumes em concreto,
+                  vidro e madeira costuram a paisagem ao programa, com a garagem inferior dando
+                  acesso a uma sequência de pátios.
+                </p>
+              </div>
+            </article>
+
+            <article class="work-item" data-step="1">
+              <a href="#" class="work-item__media" data-tilt>
+                <div class="work-item__mask"></div>
+                <img src="assets/img/casa-2-2.jpg" alt="Casa Mirante" loading="lazy" />
+                <span class="work-item__badge">↗ Ver projeto</span>
+              </a>
+              <div class="work-item__meta">
+                <h3 class="work-item__title">Casa Mirante</h3>
+                <dl class="work-item__data">
+                  <div><dt>Localização</dt><dd>Interior de SP</dd></div>
+                  <div><dt>Programa</dt><dd>Residencial · 3 suítes</dd></div>
+                  <div><dt>Área</dt><dd>460 m²</dd></div>
+                  <div><dt>Conclusão</dt><dd>2024</dd></div>
+                </dl>
+                <p class="work-item__desc">
+                  Caixa horizontal em madeira ripada, suspensa sobre base de pedra. Os jardins de
+                  filodendros e a sequência de palmeiras ancoram a casa ao terreno e à orientação solar.
+                </p>
+              </div>
+            </article>
+
+            <article class="work-item" data-step="2">
+              <a href="#" class="work-item__media" data-tilt>
+                <div class="work-item__mask"></div>
+                <img src="assets/img/casa-2-4.jpg" alt="Casa Atrium" loading="lazy" />
+                <span class="work-item__badge">↗ Ver projeto</span>
+              </a>
+              <div class="work-item__meta">
+                <h3 class="work-item__title">Casa Atrium</h3>
+                <dl class="work-item__data">
+                  <div><dt>Localização</dt><dd>Litoral Norte/SP</dd></div>
+                  <div><dt>Programa</dt><dd>Residencial · 5 suítes</dd></div>
+                  <div><dt>Área</dt><dd>880 m²</dd></div>
+                  <div><dt>Conclusão</dt><dd>2024</dd></div>
+                </dl>
+                <p class="work-item__desc">
+                  Pátio central como coração do programa. Os ambientes giram em torno do vazio,
+                  banhados de luz zenital. Brises verticais filtram o sol da tarde sobre a piscina.
+                </p>
+              </div>
+            </article>
+
+            <article class="work-item" data-step="3">
+              <a href="#" class="work-item__media" data-tilt>
+                <div class="work-item__mask"></div>
+                <img src="assets/img/casa-2-3.jpg" alt="Casa Borda d'Água" loading="lazy" />
+                <span class="work-item__badge">↗ Ver projeto</span>
+              </a>
+              <div class="work-item__meta">
+                <h3 class="work-item__title">Casa Borda d'Água</h3>
+                <dl class="work-item__data">
+                  <div><dt>Localização</dt><dd>Atibaia/SP</dd></div>
+                  <div><dt>Programa</dt><dd>Residencial · 4 suítes</dd></div>
+                  <div><dt>Área</dt><dd>540 m²</dd></div>
+                  <div><dt>Conclusão</dt><dd>2023</dd></div>
+                </dl>
+                <p class="work-item__desc">
+                  Implantação rente à piscina de borda infinita. Cascata, deck molhado e vista
+                  desobstruída integram interior, piscina e horizonte num gesto contínuo.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <a href="#" class="link-arrow" data-magnetic>
+          <span>Arquivo completo</span>
+          <span class="link-arrow__icon">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="process" id="processo">
+      <div class="bg-num" aria-hidden="true">03</div>
+      <div class="container">
+        <header class="sec-head sec-head--center">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Processo · 03</span>
+          <h2 class="mega" data-reveal-mega>
+            <span class="mega__line"><span class="mega__inner">Da visão</span></span>
+            <span class="mega__line"><span class="mega__inner"><em>à</em> matéria</span></span>
+          </h2>
+        </header>
+
+        <div class="proc">
+          <svg class="proc__line" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="1" y1="0" x2="1" y2="100" stroke="currentColor" stroke-width="0.4" pathLength="1" />
+          </svg>
+
+          <div class="proc__step" data-reveal-step>
+            <span class="proc__num">/01</span>
+            <div class="proc__body">
+              <h3 class="proc__title">Escuta &amp; Visão</h3>
+              <p class="proc__desc">
+                Conversas iniciais para entender desejos, restrições e o terreno. Visitamos o lugar,
+                desenhamos referências, escutamos o que ainda não está dito.
+              </p>
+              <ul class="proc__chips">
+                <li>Briefing</li><li>Visita técnica</li><li>Programa</li><li>Referências</li>
+              </ul>
+            </div>
+            <a href="#" class="proc__media" data-tilt>
+              <img src="assets/img/casa-2-5.jpg" alt="" loading="lazy" />
+            </a>
+          </div>
+
+          <div class="proc__step" data-reveal-step>
+            <span class="proc__num">/02</span>
+            <div class="proc__body">
+              <h3 class="proc__title">Conceito &amp; Estudo</h3>
+              <p class="proc__desc">
+                Conceito, partido arquitetônico e volumetria. Estudos sucessivos até chegar a
+                uma proposta clara, singular e ancorada no contexto do projeto.
+              </p>
+              <ul class="proc__chips">
+                <li>Partido</li><li>Volumetria</li><li>Implantação</li><li>Estudo preliminar</li>
+              </ul>
+            </div>
+            <a href="#" class="proc__media" data-tilt>
+              <img src="assets/img/casa-2-3.jpg" alt="" loading="lazy" />
+            </a>
+          </div>
+
+          <div class="proc__step" data-reveal-step>
+            <span class="proc__num">/03</span>
+            <div class="proc__body">
+              <h3 class="proc__title">Detalhamento</h3>
+              <p class="proc__desc">
+                Projeto executivo, compatibilizações, especificações de materiais e detalhes
+                construtivos. Cada decisão fica registrada para a obra ser fiel ao desenho.
+              </p>
+              <ul class="proc__chips">
+                <li>Executivo</li><li>Compatibilização</li><li>Detalhamento</li><li>Memorial</li>
+              </ul>
+            </div>
+            <a href="#" class="proc__media" data-tilt>
+              <img src="assets/img/casa-1.jpg" alt="" loading="lazy" />
+            </a>
+          </div>
+
+          <div class="proc__step" data-reveal-step>
+            <span class="proc__num">/04</span>
+            <div class="proc__body">
+              <h3 class="proc__title">Obra &amp; Entrega</h3>
+              <p class="proc__desc">
+                Acompanhamento de obra do início ao fim, garantindo a fidelidade ao projeto e
+                a qualidade de cada etapa — até as chaves chegarem às suas mãos.
+              </p>
+              <ul class="proc__chips">
+                <li>Obra</li><li>Acompanhamento</li><li>Curadoria</li><li>Entrega</li>
+              </ul>
+            </div>
+            <a href="#" class="proc__media" data-tilt>
+              <img src="assets/img/casa-2-4.jpg" alt="" loading="lazy" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLEÇÃO (coverflow + marquee de fotos) -->
+    <section class="collection" id="colecao">
+      <div class="bg-num" aria-hidden="true">04</div>
+      <div class="container">
+        <header class="sec-head sec-head--center">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Coleção · 04</span>
+          <h2 class="mega" data-reveal-mega>
+            <span class="mega__line"><span class="mega__inner">A coleção</span></span>
+          </h2>
+        </header>
+      </div>
+
+      <div class="coverflow" id="coverflow">
+        <button class="coverflow__arrow coverflow__arrow--prev" id="cfPrev" aria-label="Anterior" data-magnetic>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M15 6l-6 6 6 6"/>
+          </svg>
+        </button>
+
+        <div class="coverflow__stage" id="cfStage">
+          <div class="coverflow__slide"><img src="assets/img/casa-2-2.jpg" alt="" loading="lazy" /></div>
+          <div class="coverflow__slide"><img src="assets/img/casa-2-3.jpg" alt="" loading="lazy" /></div>
+          <div class="coverflow__slide"><img src="assets/img/casa-2-4.jpg" alt="" loading="lazy" /></div>
+          <div class="coverflow__slide"><img src="assets/img/casa-2-5.jpg" alt="" loading="lazy" /></div>
+          <div class="coverflow__slide"><img src="assets/img/casa-2-6.jpg" alt="" loading="lazy" /></div>
+          <div class="coverflow__slide"><img src="assets/img/casa-2-7.jpg" alt="" loading="lazy" /></div>
+          <div class="coverflow__slide"><img src="assets/img/casa-2-8.jpg" alt="" loading="lazy" /></div>
+        </div>
+
+        <button class="coverflow__arrow coverflow__arrow--next" id="cfNext" aria-label="Próximo" data-magnetic>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </button>
+
+        <div class="coverflow__counter">
+          <span id="cfCurrent">01</span>
+          <span class="coverflow__bar"><span id="cfBar"></span></span>
+          <span id="cfTotal">07</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <a href="#contato" class="link-arrow" data-magnetic>
+          <span>Solicitar visita ao estúdio</span>
+          <span class="link-arrow__icon">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato">
+      <div class="bg-num" aria-hidden="true">05</div>
+
+      <div class="contact__bg-marquee" aria-hidden="true">
+        <div class="contact__bg-track">
+          <span>vamos construir</span>
+          <span><em>vamos construir</em></span>
+          <span>vamos construir</span>
+          <span><em>vamos construir</em></span>
+          <span>vamos construir</span>
+          <span><em>vamos construir</em></span>
+          <span>vamos construir</span>
+          <span><em>vamos construir</em></span>
+        </div>
+      </div>
+
+      <div class="container contact__inner">
+        <span class="eyebrow"><span class="eyebrow__dot"></span>Contato · 05</span>
+
+        <h2 class="contact__title" data-reveal-mega>
+          <span class="mega__line"><span class="mega__inner">Vamos</span></span>
+          <span class="mega__line"><span class="mega__inner"><em>construir</em></span></span>
+          <span class="mega__line"><span class="mega__inner">algo seu.</span></span>
+        </h2>
+
+        <p class="contact__lead" data-reveal-text>
+          Conte sobre o seu terreno, o seu programa e suas referências. Respondemos em até dois dias úteis.
+        </p>
+
+        <div class="contact__grid">
+          <a href="https://wa.me/5511942794721" target="_blank" rel="noopener" class="contact-card contact-card--cta" data-tilt data-magnetic>
+            <span class="contact-card__label">PRINCIPAL</span>
+            <span class="contact-card__title">Falar no WhatsApp</span>
+            <span class="contact-card__detail">(11) 94279-4721</span>
+            <span class="contact-card__icon">↗</span>
+          </a>
+
+          <a href="https://www.instagram.com/robsonribeiro.arq/" target="_blank" rel="noopener" class="contact-card" data-tilt>
+            <span class="contact-card__label">INSTAGRAM</span>
+            <span class="contact-card__title">@robsonribeiro.arq</span>
+            <span class="contact-card__detail">Portfólio diário</span>
+            <span class="contact-card__icon">↗</span>
+          </a>
+
+          <div class="contact-card" data-tilt>
+            <span class="contact-card__label">ENDEREÇO</span>
+            <span class="contact-card__title">Alphaville</span>
+            <span class="contact-card__detail">
+              Av. Andrômeda, 885<br>
+              Barueri / SP · 06473-000
+            </span>
+          </div>
+
+          <div class="contact-card" data-tilt>
+            <span class="contact-card__label">EXPEDIENTE</span>
+            <span class="contact-card__title">Seg — Sex</span>
+            <span class="contact-card__detail">
+              09:00 — 18:00<br>
+              Atendimento por agendamento
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a href="#top" class="footer__brand" data-magnetic>
+          <span class="footer__monogram">R<i>·</i>R</span>
+          <span class="footer__name">Robson Ribeiro<small>Arquitetura · 2026</small></span>
+        </a>
+        <p class="footer__tag">
+          Casas que pertencem ao seu lugar.<br>
+          <em>Alphaville · Barueri/SP</em>
+        </p>
+      </div>
+
+      <div class="footer__middle">
+        <div class="footer__col">
+          <h4>Estúdio</h4>
+          <ul>
+            <li><a href="#estudio">Sobre</a></li>
+            <li><a href="#processo">Processo</a></li>
+            <li><a href="#trabalho">Trabalho</a></li>
+            <li><a href="#colecao">Coleção</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#">Projeto Arquitetônico</a></li>
+            <li><a href="#">Interiores</a></li>
+            <li><a href="#">Acompanhamento de Obra</a></li>
+            <li><a href="#">Sustentabilidade</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Social</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/robsonribeiro.arq/" target="_blank" rel="noopener">Instagram ↗</a></li>
+            <li><a href="https://wa.me/5511942794721" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+            <li><a href="mailto:contato@robsonribeiro.arq">E-mail ↗</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Sede</h4>
+          <p>Av. Andrômeda, 885</p>
+          <p>Alphaville · Barueri/SP</p>
+          <p>06473-000</p>
+          <p>(11) 94279-4721</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> Robson Ribeiro Arquitetura · Todos os direitos reservados.</span>
+        <span class="footer__time">São Paulo · <span id="footerTime">00:00:00</span></span>
+        <span>Versão 2.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hover preview (sumi quando não tem hover) -->
+  <div class="hover-preview" id="hoverPreview" aria-hidden="true">
+    <img src="" alt="" />
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
